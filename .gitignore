@@ -1,0 +1,12 @@
+# Robot outputs
+results/
+*.log
+*.xml
+*.html
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
