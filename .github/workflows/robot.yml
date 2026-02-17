@@ -16,7 +16,7 @@ jobs:
       - name: Install Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: "3.13"
 
       - name: Install dependencies
         run: |
@@ -27,10 +27,12 @@ jobs:
           robot -d results/smoke -i smoke tests
 
       - name: Run Regression tests
+        if: success()
         run: |
           robot -d results/regression -i regression tests
 
       - name: Upload Robot Reports
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: robot-reports
